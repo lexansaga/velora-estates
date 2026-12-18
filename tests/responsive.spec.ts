@@ -14,6 +14,8 @@ test("narrow phone, landscape and tablet bounds", async ({ page }, info) => {
     "/collection/casa-ocre",
     "/viewing",
     "/about",
+    "/agents",
+    "/agents/lukas-keller",
   ]) {
     await page.goto(path);
     await page.locator("h1").waitFor();

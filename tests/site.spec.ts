@@ -19,7 +19,7 @@ async function capture(page: Page, name: string) {
   ).toBe(true);
   if (process.env.QA)
     await page.screenshot({
-      path: `design/qa/${test.info().project.name}-${name}.png`,
+      path: `design/v2/qa/${test.info().project.name}-${name}.png`,
       fullPage: true,
       animations: "disabled",
     });
@@ -31,11 +31,17 @@ async function capture(page: Page, name: string) {
     .toEqual([]);
 }
 const button = (page: Page, name: string) =>
-  page.getByRole("button", { name, exact: true });
+  (name.endsWith("theme") ? page.locator("header") : page).getByRole("button", {
+    name,
+    exact: true,
+  });
 async function navigate(page: Page, text: string) {
   if (test.info().project.name === "mobile")
     await button(page, "Open menu").click();
-  await page.getByRole("link", { name: text, exact: true }).click();
+  await page
+    .locator("header")
+    .getByRole("link", { name: text, exact: true })
+    .click();
 }
 
 test("home, gallery and validation", async ({ page }, info) => {
@@ -94,7 +100,7 @@ test("theme, navigation, search and filters", async ({ page }, info) => {
     await page.keyboard.press("Escape");
     await expect(button(page, "Open menu")).toBeFocused();
   }
-  await navigate(page, "About");
+  await navigate(page, "About Velora");
   await expect(page.locator("h1")).toContainText("begins");
   await capture(page, "about-light");
   await button(page, "Use dark theme").click();
@@ -120,11 +126,17 @@ test("theme, navigation, search and filters", async ({ page }, info) => {
   await select("Currency", "CHF");
   await select("Price range", "10M+");
   if (mobile) await button(page, "Show results").click();
+  await page
+    .locator(".card")
+    .evaluate((el) => el.scrollIntoView({ block: "center" }));
+  const before = await page.evaluate(() => scrollY);
+  expect(before).toBeGreaterThan(0);
   await page.locator(".card").click();
   await expect(page.locator("h1")).toHaveText("Haus Firn");
   await page.goBack();
   await expect(search).toHaveValue("LUCÉRNE");
   await expect(page.locator(".card")).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
   await button(page, "Clear all").click();
   await expect(page.locator(".card")).toHaveCount(3);
   await navigate(page, "Private viewing");
@@ -132,6 +144,17 @@ test("theme, navigation, search and filters", async ({ page }, info) => {
   await capture(page, "viewing");
 });
 
+test("agents and light discovery", async ({ page }) => {
+  await page.goto("/agents");
+  await capture(page, "agents");
+  await page.getByText("Lukas Keller").click();
+  await expect(page.locator("h1")).toHaveText("Lukas Keller");
+  await capture(page, "profile");
+  await button(page, "Use light theme").click();
+  await page.locator("header .brand").click();
+  await expect(page.locator("h1")).toHaveText("Villa Lume");
+  await capture(page, "home-light");
+});
 test("carousel controls, motion and touch", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

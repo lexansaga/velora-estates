@@ -3,13 +3,26 @@ import { useEffect, useState } from "react";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, MoveDown } from "lucide-react";
+import Selected from "./selected";
+import { Team, Stories, Invitation } from "./chapters";
 import { homes, locationLabel, number, photo } from "./residences";
 import { Arrows, useSlider } from "./slider";
 
 // The wide image is cropped to cover the full viewport, even in portrait.
 const sizes = "max(100vw, 178svh)";
-export default function Hero() {
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Selected />
+      <Team />
+      <Stories />
+      <Invitation />
+    </>
+  );
+}
+function Hero() {
   const [playing, setPlaying] = useState(false);
   const [retry, setRetry] = useState(0);
   const [error, setError] = useState("");
@@ -42,7 +55,9 @@ export default function Hero() {
         e.defaultPrevented ||
         e.altKey ||
         e.metaKey ||
-        document.querySelector(".expanded")
+        e.target !== document.body ||
+        window.scrollY >= window.innerHeight ||
+        document.querySelector(".expanded,dialog[open]")
       )
         return;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -121,13 +136,27 @@ export default function Hero() {
             </span>
           </motion.div>
         </AnimatePresence>
-        <Link
-          className="cta"
-          href={`/collection/${home.slug}`}
-          aria-label={`Explore residence: ${home.name}`}
-        >
-          Explore residence
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link
+            className="cta"
+            href={`/collection/${home.slug}`}
+            aria-label={`Explore residence: ${home.name}`}
+          >
+            Explore residence
+          </Link>
+          <div className="flex items-center gap-3">
+            <a className="under" href="#properties">
+              Explore collection
+            </a>
+            <a
+              className="icon"
+              href="#properties"
+              aria-label="Scroll to selected homes"
+            >
+              <MoveDown />
+            </a>
+          </div>
+        </div>
       </div>
       <div className="controls relative flex items-center">
         <span>{number(index + 1)}</span>

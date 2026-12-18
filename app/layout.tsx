@@ -3,7 +3,10 @@ import "@fontsource/baskervville/latin-400.css";
 import "@fontsource/baskervville/latin-400-italic.css";
 import "@fontsource-variable/inter/index.css";
 import "./globals.css";
+import "./chapters.css";
 import Header from "./header";
+import Footer from "./footer";
+import { ThemeProvider } from "./theme";
 
 export const metadata: Metadata = {
   title: { default: "Velora Estates", template: "%s — Velora Estates" },
@@ -22,11 +25,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <footer className="wrap muted">
-          Fictional portfolio · architectural visualizations
-        </footer>
+        <ThemeProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, MoveRight, SlidersHorizontal, X } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
-import { homes, photo } from "../residences";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Card } from "../chapters";
+import { homes } from "../residences";
 
 const empty = { q: "", place: "", beds: "", currency: "", band: "" };
 function normalize(value: string) {
@@ -164,6 +163,13 @@ export default function Portfolio() {
           </button>
         </div>
       </dialog>
+      {active && (
+        <p className="muted mt-4">
+          {[place, beds && `${beds}+ bedrooms`, currency, band]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      )}
       {(q || active) && (
         <div className="flex flex-wrap gap-x-6 mt-4 underline underline-offset-4">
           {active && (
@@ -179,26 +185,12 @@ export default function Portfolio() {
       )}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12 mt-12">
         {results.map((h) => (
-          <Link
-            className="card"
+          <Card
             key={h.slug}
-            href={`/collection/${h.slug}${params.size ? "?" + params : ""}`}
-          >
-            <div className="relative overflow-hidden aspect-[42/31]">
-              <Image
-                src={photo(h)}
-                alt=""
-                fill
-                sizes="(min-width:1024px) 31vw, (min-width:768px) 46vw, 92vw"
-              />
-            </div>
-            <p className="label mt-7">{h.place}</p>
-            <h2 className="flex items-center justify-between my-4">
-              {h.name}
-              <MoveRight />
-            </h2>
-            <p className="muted">{h.price}</p>
-          </Link>
+            home={h}
+            level="h2"
+            query={params.size ? "?" + params : ""}
+          />
         ))}
       </div>
       {!results.length && <p>No residences match these filters.</p>}

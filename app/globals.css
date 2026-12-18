@@ -1,7 +1,11 @@
 @import "tailwindcss" source("./");
 :root,
 .hero,
+.invitation,
+footer,
+:root[data-theme="light"] .inverse,
 header.overlay:not(.expanded) {
+  --raised: #222823;
   --bg: #151916;
   --fg: #f6f1e7;
   --accent: #dfc18e;
@@ -10,7 +14,9 @@ header.overlay:not(.expanded) {
   --logo: url("/brand/velora-on-dark.svg");
   color-scheme: dark;
 }
-:root[data-theme="light"] {
+:root[data-theme="light"],
+.inverse {
+  --raised: #fffcf6;
   --bg: #f6f1e7;
   --fg: #191e1b;
   --accent: #78572f;
@@ -38,9 +44,9 @@ button {
   transition: transform 0.25s;
 }
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-  box-shadow: 0 0 0 4px var(--bg);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--bg);
 }
 .skip {
   position: fixed;
@@ -103,14 +109,26 @@ nav {
   display: contents;
 }
 nav > a:not(.under) {
-  position: absolute;
-  left: 48%;
-  transform: translateX(-100%);
   padding-block: 12px;
 }
-nav > a:nth-child(2):not(.under) {
-  left: 52%;
-  transform: none;
+@media (min-width: 900px) {
+  .theme {
+    order: 1;
+    margin-right: 2vw;
+  }
+  nav .under {
+    order: 2;
+    gap: 2vw;
+  }
+  nav a:first-child {
+    margin-left: auto;
+  }
+  nav a + a:not(.under) {
+    margin-left: 3vw;
+  }
+  nav button {
+    display: none;
+  }
 }
 nav > a:hover,
 nav > a[aria-current],
@@ -136,6 +154,7 @@ img {
 }
 h1,
 h2,
+h3,
 .price {
   font-family: var(--display);
   line-height: 1.08;
@@ -290,12 +309,7 @@ option {
   border-left: 1px solid var(--line);
   padding-left: 1.6vw;
 }
-.card img {
-  transition: transform 0.65s;
-}
-.card:hover img {
-  transform: scale(1.05);
-}
+.card:hover h3,
 .card:hover h2 {
   color: var(--accent);
 }
@@ -447,9 +461,8 @@ option {
     padding: 12px 6% 32px;
     box-shadow: 0 30px 30px #0003;
   }
-  .expanded nav > a:not(.under) {
-    position: static;
-    transform: none;
+  .expanded .theme {
+    display: none;
   }
   .split {
     display: flex;
@@ -556,9 +569,6 @@ footer {
   border-top: 1px solid var(--line);
   padding: 24px 0;
   font-size: 0.875rem;
-}
-body:has(.hero) footer {
-  display: none;
 }
 .detail {
   grid-template-rows: auto 1fr;

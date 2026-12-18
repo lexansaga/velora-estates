@@ -77,10 +77,10 @@ export default function RequestForm() {
         </figcaption>
       </figure>
       <div>
-        <p className="label">By appointment</p>
+        <p className="label">Local demonstration</p>
         <h1>Private viewing</h1>
         <p className="muted">
-          Choose a preferred date. A request is not a reservation.
+          Use sample details only. Choose a future date to preview your request.
         </p>
         <form
           ref={form}

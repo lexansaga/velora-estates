@@ -2,34 +2,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Contrast, X, MoveRight } from "lucide-react";
+import { X, MoveRight } from "lucide-react";
+import { ThemeSwitch, routes } from "./theme";
 
 export default function Header() {
   const path = usePathname();
-  const [light, setLight] = useState(false);
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLElement>(null);
   useEffect(() => {
     if (open) menu.current?.querySelector("a")?.focus();
   }, [open]);
   const toggle = useRef<HTMLButtonElement>(null);
-  useEffect(
-    () => setLight(document.documentElement.dataset.theme === "light"),
-    [],
-  );
   useEffect(() => setOpen(false), [path]);
-  function theme() {
-    const next = light ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    setLight(!light);
-    try {
-      localStorage.setItem("velora-theme", next);
-    } catch {
-      /* Storage is optional in private browsing. */
-    }
-  }
   return (
     <header
+      id="top"
+      tabIndex={-1}
       className={`${path === "/" ? "overlay" : ""} ${open ? "expanded" : ""}`}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
@@ -48,13 +36,7 @@ export default function Header() {
           className="brand"
           onClick={() => setOpen(false)}
         />
-        <button
-          className="theme icon"
-          onClick={theme}
-          aria-label={`Use ${light ? "dark" : "light"} theme`}
-        >
-          <Contrast size={21} />
-        </button>
+        <ThemeSwitch icon />
         <button
           ref={toggle}
           className="menu icon"
@@ -66,21 +48,21 @@ export default function Header() {
           {open ? <X /> : <span />}
         </button>
         <nav ref={menu} id="links" aria-label="Main">
-          {["Collection", "About", "Private viewing"].map((text, i) => {
-            const href = ["/collection", "/about", "/viewing"][i];
+          {routes.map(([text, href]) => {
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={path === href ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className={i === 2 ? "under" : ""}
+                className={href === "/viewing" ? "under" : ""}
               >
                 {text}
-                {i === 2 && <MoveRight />}
+                {href === "/viewing" && <MoveRight />}
               </Link>
             );
           })}
+          {open && <ThemeSwitch />}
         </nav>
       </div>
     </header>

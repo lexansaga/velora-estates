@@ -1,6 +1,13 @@
 export const homes = [
   {
     id: "lume",
+    agent: {
+      name: "Elena Marin",
+      slug: "elena-marin",
+      initials: "EM",
+      perspective:
+        "On Paros, I start outside. Look at how far the terrace roof projects and where the shade reaches the table in the late afternoon.",
+    },
     slug: "villa-lume",
     name: "Villa Lume",
     place: "Paros, Greece",
@@ -16,6 +23,13 @@ export const homes = [
   },
   {
     id: "firn",
+    agent: {
+      name: "Lukas Keller",
+      slug: "lukas-keller",
+      initials: "LK",
+      perspective:
+        "By Lake Lucerne, I like to open the windows at the end of the working day. Listen to the shore from the salon as well as from the terrace.",
+    },
     slug: "haus-firn",
     name: "Haus Firn",
     place: "Lake Lucerne, Switzerland",
@@ -31,6 +45,13 @@ export const homes = [
   },
   {
     id: "ocre",
+    agent: {
+      name: "Inés Soler",
+      slug: "ines-soler",
+      initials: "IS",
+      perspective:
+        "In Mallorca, walk the arcade at noon. The depth of each arch changes how much light reaches the rooms behind it.",
+    },
     slug: "casa-ocre",
     name: "Casa Ocre",
     place: "Mallorca, Spain",
