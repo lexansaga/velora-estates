@@ -35,9 +35,7 @@ a {
 }
 a,
 button {
-  transition:
-    color 0.25s,
-    background 0.25s;
+  transition: transform 0.25s;
 }
 :focus-visible {
   outline: 3px solid var(--accent);
