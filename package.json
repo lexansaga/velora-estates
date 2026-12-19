@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "check": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "import:v4": "node scripts/import-v4.mjs",
+    "qa:v4": "npm run check && npm run build && REQUIRE_V4=1 QA=1 playwright test"
   },
   "private": true,
   "dependencies": {

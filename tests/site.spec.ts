@@ -19,7 +19,7 @@ async function capture(page: Page, name: string) {
   ).toBe(true);
   if (process.env.QA)
     await page.screenshot({
-      path: `design/v3/qa/${test.info().project.name}-${name}.png`,
+      path: `design/v4/qa/${test.info().project.name}-${name}.png`,
       fullPage: true,
       animations: "disabled",
     });
@@ -36,7 +36,7 @@ const button = (page: Page, name: string) =>
     exact: true,
   });
 async function navigate(page: Page, text: string) {
-  if (await button(page,'Open menu').isVisible())
+  if (await button(page, "Open menu").isVisible())
     await button(page, "Open menu").click();
   await page
     .locator("header")
@@ -48,11 +48,11 @@ test("home, gallery and validation", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await button(page,'Open menu').click();
+  await button(page, "Open menu").click();
   await expect(button(page, "Use light theme")).toBeVisible();
-  await page.keyboard.press('Escape');
+  await page.keyboard.press("Escape");
   await capture(page, "home");
-  await page.getByText("Explore residence").click();
+  await page.locator("#properties .card").first().click();
   await expect(page.locator("h1")).toHaveText("Villa Lume");
   await button(page, "Living room").click();
   await capture(page, "details");
@@ -93,12 +93,12 @@ test("home, gallery and validation", async ({ page }, info) => {
 
 test("theme, navigation, search and filters", async ({ page }, info) => {
   await page.goto("/");
-  await button(page,'Open menu').click();
+  await button(page, "Open menu").click();
   await button(page, "Use light theme").click();
   await page.reload();
-  await button(page,'Open menu').click();
+  await button(page, "Open menu").click();
   await expect(button(page, "Use dark theme")).toBeVisible();
-  await page.keyboard.press('Escape');
+  await page.keyboard.press("Escape");
   const mobile = info.project.name === "mobile";
   if (mobile) {
     await button(page, "Open menu").click();
@@ -157,22 +157,24 @@ test("agents and light discovery", async ({ page }) => {
   await capture(page, "profile");
   await button(page, "Use light theme").click();
   await page.locator("header .brand").click();
-  await expect(page.locator(".hero h2")).toHaveText("Villa Lume");
+  await expect(page.locator("h1")).toHaveText("Beyond the ordinary.");
   await capture(page, "home-light");
 });
 test("carousel controls, motion and touch", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  const title = page.locator(".hero h2");
-  await page.locator('.hero').evaluate(el=>el.scrollIntoView({block:'center'}));
-  await button(page,'Next residence').focus();
+  const title = page.locator("#properties h3").first();
+  await page
+    .locator("#properties")
+    .evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await button(page, "Next property").focus();
   await expect(title).toHaveText("Villa Lume");
   await page.keyboard.press("ArrowRight");
   await expect(title).toHaveText("Haus Firn");
-  await button(page, "Next residence").click();
+  await button(page, "Next property").click();
   await expect(title).toHaveText("Casa Ocre");
-  await button(page, "Next residence").click();
+  await button(page, "Next property").click();
   await expect(title).toHaveText("Villa Lume");
   if (info.project.name === "mobile") {
     const client = await page.context().newCDPSession(page);
@@ -183,16 +185,8 @@ test("carousel controls, motion and touch", async ({ page }, info) => {
       });
     await expect(title).toHaveText("Haus Firn");
   }
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await button(page, "Play slideshow").click();
-  await expect(title).toHaveText(
-    info.project.name === "mobile" ? "Casa Ocre" : "Haus Firn",
-    { timeout: 12000 },
-  );
-  await button(page, "Pause slideshow").click();
-  await expect(button(page, "Play slideshow")).toBeVisible();
-  await page.getByText("Explore residence").click();
+  await page.locator("#properties .card").first().click();
   await expect(page).toHaveURL(
-    info.project.name === "mobile" ? /casa-ocre/ : /haus-firn/,
+    info.project.name === "mobile" ? /haus-firn/ : /villa-lume/,
   );
 });

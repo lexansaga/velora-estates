@@ -84,28 +84,29 @@
   min-height: 100svh;
   padding: calc(var(--bar) + 80px) var(--edge) calc(var(--foot) + 48px);
 }
-.camera img {
+.shot picture img,
+.shot video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  background: transparent;
+  pointer-events: none;
 }
-.camera img:not(.base) {
-  color: transparent;
+.journey .stage {
+  position: relative;
 }
-.shot:after,
-.scrub .stage:after {
+.shot:after {
   content: "";
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
-      #080d0bd9,
+      #080d0bf2,
       transparent 29%,
-      transparent 47%,
-      #080d0b77 72%,
+      #080d0b24 44%,
+      #080d0baa 72%,
       #080d0bf5
     ),
     linear-gradient(65deg, #080d0bc9, transparent 66%);
@@ -127,7 +128,7 @@
   font-size: min(7.2vw, 13svh, 112px);
   line-height: 1.02;
 }
-.shot:nth-child(2) h2 {
+.garden h1 {
   font-size: min(6.15vw, 12svh, 100px);
 }
 .copy em {
@@ -141,14 +142,14 @@
   height: clamp(40px, 8svh, 76px);
   z-index: 1;
 }
-.twilight {
+.horizon {
   justify-content: center;
   text-align: center;
 }
-.twilight h2 {
+.horizon h1 {
   font-size: min(6.15vw, 11svh, 96px);
 }
-.twilight em {
+.horizon em {
   display: inline;
   color: inherit;
   font-style: normal;
@@ -162,7 +163,6 @@
 .action:focus-within {
   opacity: 1 !important;
 }
-.still-index,
 .rail-line,
 .jump {
   position: absolute;
@@ -232,15 +232,21 @@
   overflow: visible;
   pointer-events: none;
 }
-.scrub .shot:after,
-.scrub .still-index {
-  display: none;
-}
 .scrub .rail-line {
   display: flex;
 }
-.scrub .action a {
-  pointer-events: inherit;
+.action button {
+  pointer-events: auto;
+  margin-inline-start: 20px;
+}
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.horizon .action {
+  justify-content: center;
 }
 .journey:not(.scrub) .jump {
   top: var(--bar);
@@ -285,7 +291,7 @@
   .copy :is(h1, h2) {
     font-size: min(13.2vw, 8.3svh);
   }
-  .shot:nth-child(2) h2 {
+  .garden h1 {
     font-size: min(10vw, 7.2svh);
   }
   .copy .label {
@@ -299,10 +305,10 @@
   .copy .label span + span {
     display: inline;
   }
-  .twilight h2 {
+  .horizon h1 {
     font-size: min(12vw, 7.6svh);
   }
-  .twilight em {
+  .horizon em {
     display: block;
     color: var(--accent);
     font-style: italic;
@@ -379,8 +385,7 @@
   }
 }
 @media (scripting: none) {
-  .journey button,
-  .hero .controls {
+  .journey button {
     display: none;
   }
   .journey .bar {
@@ -390,5 +395,39 @@
     position: static;
     clip-path: none;
     width: auto;
+  }
+}
+.shot video:not([data-ready]) {
+  visibility: hidden;
+}
+@media (max-height: 330px) {
+  .crest {
+    display: none;
+  }
+  .scrub .shot {
+    padding-top: var(--bar);
+  }
+  .scrub .copy h1 {
+    font-size: 9svh;
+  }
+  .scrub .action {
+    margin-top: 6px;
+  }
+}
+@media (max-height: 520px) {
+  .journey:not(.scrub) .shot {
+    padding-top: 110px;
+    padding-bottom: 24px;
+  }
+  .journey:not(.scrub) h1 {
+    font-size: 9svh;
+  }
+}
+@media (max-width: 360px) {
+  .action button {
+    margin-left: 0;
+  }
+  .action a {
+    padding-inline: 12px;
   }
 }

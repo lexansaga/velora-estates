@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("browse properties below hero and meet advisors", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("Beyond the ordinary.");
   const rail = page.locator("#properties");
   await expect(rail).toBeVisible({ timeout: 1800 });
   await rail.scrollIntoViewIfNeeded();
@@ -15,8 +16,8 @@ test("browse properties below hero and meet advisors", async ({ page }) => {
   await expect(lead).toHaveText("Casa Ocre");
   await next.press("ArrowRight");
   await expect(lead).toHaveText("Villa Lume");
-  await expect(page.locator(".hero h2")).toHaveText("Villa Lume");
-  await expect(page.locator('h1')).toHaveText('Beyond the ordinary.');
+  await expect(page.locator(".hero")).toHaveCount(0);
+  await expect(page.locator("h1")).toHaveText("Discover your next address.");
   await expect(page.locator("#agents article")).toHaveCount(3);
   await page.locator("#agents article a").first().click();
   await expect(page).toHaveURL(/agents\/elena-marin/);

@@ -8,7 +8,7 @@ export default defineConfig({
   webServer: {
     command: "npm start -- -H 127.0.0.1 -p 3148",
     url: baseURL,
-    reuseExistingServer: true,
+    reuseExistingServer: process.env.REQUIRE_V4 !== "1",
   },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 960 } } },
