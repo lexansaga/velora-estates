@@ -1,5 +1,7 @@
 @import "tailwindcss" source("./");
+@source "../components";
 :root,
+.journey,
 .hero,
 .invitation,
 footer,
@@ -15,6 +17,7 @@ header.overlay:not(.expanded) {
   color-scheme: dark;
 }
 :root[data-theme="light"],
+:root[data-theme="light"] .journey .expanded,
 .inverse {
   --raised: #fffcf6;
   --bg: #f6f1e7;
@@ -200,8 +203,8 @@ em,
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: max(520px, 100dvh);
-  padding: 116px 5.55% max(27px, env(safe-area-inset-bottom));
+  min-height: 340px;
+  padding: 48px var(--gutter) 28px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -243,8 +246,8 @@ em,
     #101713f5 98%
   );
 }
-.hero h1 {
-  font-size: clamp(56px, 8vw, 146px);
+.hero h2 {
+  font-size: clamp(44px, 5vw, 70px);
   margin: 14px 0 17px -0.035em;
   line-height: 1.02;
 }
@@ -507,9 +510,9 @@ option {
   .hero {
     padding-inline: 6%;
   }
-  .hero h1 {
-    font-size: min(17.8vw, 76px);
-    margin-block: 30px 42px;
+  .hero h2 {
+    font-size: min(14vw, 58px);
+    margin-block: 18px;
   }
   .hero .cta {
     min-width: 182px;
@@ -546,15 +549,12 @@ option {
   }
 }
 @media (max-height: 600px) {
-  .hero h1 {
+  .hero h2 {
     font-size: clamp(46px, 10vh, 70px);
     margin-block: 16px;
   }
   .controls {
     margin-top: 22px;
-  }
-  .hero {
-    min-height: 420px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

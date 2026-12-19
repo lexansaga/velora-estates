@@ -7,6 +7,10 @@ Fictional architectural portfolio built with Next.js App Router, React, TypeScri
 
 Open http://localhost:3000. For production use `npm run build` then `npm start`.
 
+## Villa Lume journey
+
+`components/ui/estate-journey.tsx` uses native scroll and five original layered renders, not a video. Responsive plates and synthesized opt-in ambient audio are under `public/lume`. Reduced motion uses stacked images. Global styles live in `app/globals.css`; journey styles live alongside the component. The `@/components/ui` alias in `components.json` keeps reusable UI separate from routes and gives the shadcn CLI a consistent destination. After `npm ci`, use `npx shadcn@latest info` to inspect the configuration. No extra provider is required.
+
 ## Verification
 
     npx playwright install chromium

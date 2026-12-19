@@ -70,6 +70,7 @@ export type Home = (typeof homes)[number];
 export const views = ["facade", "salon", "dining"] as const;
 export const rooms = ["Exterior", "Living room", "Dining room"];
 export function photo(home: Home, index = 0) {
+  if(home.id==='lume' && index!==2) return `/lume/${['02','03','','01','04','05'][index]}-wide.webp`;
   return `/properties/${home.id}-${views[index]}.webp`;
 }
 export function locationLabel(home: Home) {

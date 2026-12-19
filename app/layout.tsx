@@ -4,6 +4,7 @@ import "@fontsource/baskervville/latin-400-italic.css";
 import "@fontsource-variable/inter/index.css";
 import "./globals.css";
 import "./chapters.css";
+import '@/components/ui/estate-journey.css';
 import Header from "./header";
 import Footer from "./footer";
 import { ThemeProvider } from "./theme";

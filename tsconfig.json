@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2020",
+    "paths": {"@/*":["./*"]},
     "lib": ["dom", "dom.iterable", "esnext"],
     "strict": true,
     "noEmit": true,
@@ -23,6 +24,9 @@
     "next-env.d.ts",
     "app/**/*.ts",
     "app/**/*.tsx",
+    "components/**/*.tsx",
+    "components/**/*.ts",
+    "lib/**/*.ts",
     "playwright.config.ts",
     "tests/**/*.ts",
     ".next/types/**/*.ts",

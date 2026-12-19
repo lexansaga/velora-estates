@@ -19,7 +19,7 @@ async function capture(page: Page, name: string) {
   ).toBe(true);
   if (process.env.QA)
     await page.screenshot({
-      path: `design/v2/qa/${test.info().project.name}-${name}.png`,
+      path: `design/v3/qa/${test.info().project.name}-${name}.png`,
       fullPage: true,
       animations: "disabled",
     });
@@ -36,7 +36,7 @@ const button = (page: Page, name: string) =>
     exact: true,
   });
 async function navigate(page: Page, text: string) {
-  if (test.info().project.name === "mobile")
+  if (await button(page,'Open menu').isVisible())
     await button(page, "Open menu").click();
   await page
     .locator("header")
@@ -48,7 +48,9 @@ test("home, gallery and validation", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
+  await button(page,'Open menu').click();
   await expect(button(page, "Use light theme")).toBeVisible();
+  await page.keyboard.press('Escape');
   await capture(page, "home");
   await page.getByText("Explore residence").click();
   await expect(page.locator("h1")).toHaveText("Villa Lume");
@@ -91,9 +93,12 @@ test("home, gallery and validation", async ({ page }, info) => {
 
 test("theme, navigation, search and filters", async ({ page }, info) => {
   await page.goto("/");
+  await button(page,'Open menu').click();
   await button(page, "Use light theme").click();
   await page.reload();
+  await button(page,'Open menu').click();
   await expect(button(page, "Use dark theme")).toBeVisible();
+  await page.keyboard.press('Escape');
   const mobile = info.project.name === "mobile";
   if (mobile) {
     await button(page, "Open menu").click();
@@ -152,14 +157,16 @@ test("agents and light discovery", async ({ page }) => {
   await capture(page, "profile");
   await button(page, "Use light theme").click();
   await page.locator("header .brand").click();
-  await expect(page.locator("h1")).toHaveText("Villa Lume");
+  await expect(page.locator(".hero h2")).toHaveText("Villa Lume");
   await capture(page, "home-light");
 });
 test("carousel controls, motion and touch", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  const title = page.locator("h1");
+  const title = page.locator(".hero h2");
+  await page.locator('.hero').evaluate(el=>el.scrollIntoView({block:'center'}));
+  await button(page,'Next residence').focus();
   await expect(title).toHaveText("Villa Lume");
   await page.keyboard.press("ArrowRight");
   await expect(title).toHaveText("Haus Firn");

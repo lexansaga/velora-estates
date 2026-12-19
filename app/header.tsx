@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, MoveRight } from "lucide-react";
 import { ThemeSwitch, routes } from "./theme";
 
-export default function Header() {
+export default function Header({ children }: { children?: React.ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLElement>(null);
@@ -14,6 +14,7 @@ export default function Header() {
   }, [open]);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => setOpen(false), [path]);
+  if (path === "/" && !children) return null;
   return (
     <header
       id="top"
@@ -36,7 +37,7 @@ export default function Header() {
           className="brand"
           onClick={() => setOpen(false)}
         />
-        <ThemeSwitch icon />
+        {children ?? <ThemeSwitch icon />}
         <button
           ref={toggle}
           className="menu icon"
@@ -48,6 +49,16 @@ export default function Header() {
           {open ? <X /> : <span />}
         </button>
         <nav ref={menu} id="links" aria-label="Main">
+          {children && (
+            <>
+              <a href="#residence" onClick={() => setOpen(false)}>
+                Skip to residence
+              </a>
+              <a href="#properties" onClick={() => setOpen(false)}>
+                Selected homes
+              </a>
+            </>
+          )}
           {routes.map(([text, href]) => {
             return (
               <Link

@@ -1,0 +1,394 @@
+.journey {
+  --edge: clamp(24px, 5.3125vw, 100px);
+  --bar: clamp(76px, 10svh, 108px);
+  --foot: clamp(42px, 7svh, 76px);
+  background: var(--bg);
+  color: var(--fg);
+}
+.journey .bar {
+  width: 100%;
+  padding-inline: var(--edge);
+  height: var(--bar);
+  border: 0;
+  gap: 32px;
+  font-size: 0.875rem;
+}
+.journey .brand {
+  min-width: 164px;
+  margin-right: auto;
+}
+.address {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.journey .menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: auto;
+  min-width: 44px;
+  border-radius: 0;
+}
+.journey .menu::before {
+  content: "Menu";
+}
+.journey .menu span {
+  width: 30px;
+  border-top: 1px solid;
+}
+.journey .menu span:after {
+  content: "";
+  display: block;
+  margin: 7px 0 0;
+  border-bottom: 1px solid;
+}
+.journey nav {
+  display: none;
+}
+.journey .expanded,
+.journey .expanded nav {
+  background: var(--bg);
+}
+.journey .expanded nav {
+  display: grid;
+  position: absolute;
+  top: 100%;
+  inset-inline: auto 0;
+  width: min(100%, 420px);
+  max-height: calc(100dvh - var(--bar));
+  overflow: auto;
+  padding: 12px 32px 30px;
+  box-shadow: 0 30px 30px #0003;
+}
+.journey nav a,
+.journey nav button {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  order: 0;
+}
+.audio-error {
+  position: absolute;
+  right: var(--edge);
+  top: 100%;
+  padding: 8px;
+  background: var(--bg);
+}
+.shot {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding: calc(var(--bar) + 80px) var(--edge) calc(var(--foot) + 48px);
+}
+.camera img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.camera img:not(.base) {
+  color: transparent;
+}
+.shot:after,
+.scrub .stage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      #080d0bd9,
+      transparent 29%,
+      transparent 47%,
+      #080d0b77 72%,
+      #080d0bf5
+    ),
+    linear-gradient(65deg, #080d0bc9, transparent 66%);
+  pointer-events: none;
+}
+.words {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.copy .label {
+  margin-bottom: 24px;
+  font-size: 0.74rem;
+}
+.copy .label span + span {
+  display: none;
+}
+.copy :is(h1, h2) {
+  font-size: min(7.2vw, 13svh, 112px);
+  line-height: 1.02;
+}
+.shot:nth-child(2) h2 {
+  font-size: min(6.15vw, 12svh, 100px);
+}
+.copy em {
+  display: block;
+}
+.crest {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(var(--bar) + 4svh);
+  height: clamp(40px, 8svh, 76px);
+  z-index: 1;
+}
+.twilight {
+  justify-content: center;
+  text-align: center;
+}
+.twilight h2 {
+  font-size: min(6.15vw, 11svh, 96px);
+}
+.twilight em {
+  display: inline;
+  color: inherit;
+  font-style: normal;
+}
+.action {
+  margin-top: clamp(16px, 3svh, 34px);
+}
+.action a {
+  pointer-events: auto;
+}
+.action:focus-within {
+  opacity: 1 !important;
+}
+.still-index,
+.rail-line,
+.jump {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--foot);
+  left: var(--edge);
+  right: var(--edge);
+  transform: translateY(50%);
+  font-size: 0.73rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.jump {
+  width: max-content;
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, 50%);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.875rem;
+}
+.jump a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.jump a:hover {
+  color: var(--accent);
+}
+.jump .icon:hover {
+  color: var(--bg);
+}
+.rail-line {
+  display: none;
+}
+.meter {
+  width: min(14vw, 180px);
+  height: 2px;
+  background: #fff7;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+.journey.scrub {
+  height: 600dvh;
+}
+.scrub .stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+}
+.scrub header.overlay {
+  position: sticky;
+  top: 0;
+  height: var(--bar);
+  margin-bottom: calc(-1 * var(--bar));
+}
+.scrub .shot {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.scrub .shot:after,
+.scrub .still-index {
+  display: none;
+}
+.scrub .rail-line {
+  display: flex;
+}
+.scrub .action a {
+  pointer-events: inherit;
+}
+.journey:not(.scrub) .jump {
+  top: var(--bar);
+  bottom: auto;
+  left: var(--edge);
+  transform: none;
+  background: var(--bg);
+  padding-left: 14px;
+}
+@media (max-width: 899px) {
+  .address {
+    display: none;
+  }
+  .journey .bar {
+    gap: 12px;
+  }
+  .journey .menu::before {
+    display: none;
+  }
+  .journey .menu {
+    margin-right: -9px;
+  }
+  .journey .brand {
+    width: 164px;
+  }
+  .journey .menu span {
+    width: 22px;
+  }
+}
+@media (max-width: 650px) {
+  .journey {
+    --edge: 24px;
+    --foot: 42px;
+  }
+  .journey .bar {
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .shot {
+    padding-bottom: calc(var(--foot) + 74px);
+  }
+  .copy :is(h1, h2) {
+    font-size: min(13.2vw, 8.3svh);
+  }
+  .shot:nth-child(2) h2 {
+    font-size: min(10vw, 7.2svh);
+  }
+  .copy .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+  }
+  .copy .label span:first-child:not(:only-child) {
+    display: none;
+  }
+  .copy .label span + span {
+    display: inline;
+  }
+  .twilight h2 {
+    font-size: min(12vw, 7.6svh);
+  }
+  .twilight em {
+    display: block;
+    color: var(--accent);
+    font-style: italic;
+  }
+  .rail-line {
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
+  }
+  .rail-line > div {
+    gap: 8px;
+  }
+  .meter {
+    width: 12vw;
+  }
+  .jump {
+    font-size: 0.75rem;
+  }
+  .jump .icon {
+    width: 44px;
+  }
+  .crest {
+    top: calc(var(--bar) + 4svh);
+  }
+}
+@media (max-width: 420px) {
+  .journey.scrub .jump {
+    left: auto;
+    right: var(--edge);
+    transform: translateY(50%);
+  }
+  .journey.scrub .rail-line > span {
+    display: none;
+  }
+  .journey.scrub .meter {
+    width: 9vw;
+  }
+}
+@media (max-width: 360px) {
+  .journey {
+    --edge: 16px;
+  }
+  .journey .bar {
+    gap: 2px;
+    font-size: 0.76rem;
+  }
+}
+@media (max-height: 520px) {
+  .journey {
+    --bar: 56px;
+    --foot: 28px;
+  }
+  .journey .bar {
+    font-size: 0.8rem;
+  }
+  .shot {
+    padding-bottom: 60px;
+  }
+  .crest {
+    top: calc(var(--bar) + 6px);
+    height: 32px;
+  }
+  .copy .label {
+    margin-bottom: 12px;
+  }
+  .action {
+    margin-top: 12px;
+  }
+  .action a {
+    min-height: 44px;
+    padding: 8px 20px;
+  }
+  .jump {
+    font-size: 0.75rem;
+  }
+}
+@media (scripting: none) {
+  .journey button,
+  .hero .controls {
+    display: none;
+  }
+  .journey .bar {
+    justify-content: start;
+  }
+  .journey .jump a:first-child {
+    position: static;
+    clip-path: none;
+    width: auto;
+  }
+}

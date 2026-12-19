@@ -2,9 +2,10 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Expand, X } from "lucide-react";
-import { Home, rooms, photo, number } from "../../residences";
+import { Home, rooms as standardRooms, photo, number } from "../../residences";
 import { Arrows, useSlider } from "../../slider";
 export default function Gallery({ home }: { home: Home }) {
+  const rooms=home.id==='lume'?[...standardRooms,'Aerial','Terrace','Twilight']:standardRooms;
   const { index, select, step, gestures } = useSlider(rooms.length);
   const viewer = useRef<HTMLDialogElement>(null);
   const caption = `${number(index + 1)} / ${number(rooms.length)}　${rooms[index]}`;

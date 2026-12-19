@@ -3,19 +3,20 @@ import { useEffect, useState } from "react";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Pause, Play, MoveDown } from "lucide-react";
+import { Pause, Play } from "lucide-react";
+import EstateJourney from "@/components/ui/estate-journey";
 import Selected from "./selected";
 import { Team, Stories, Invitation } from "./chapters";
 import { homes, locationLabel, number, photo } from "./residences";
 import { Arrows, useSlider } from "./slider";
 
-// The wide image is cropped to cover the full viewport, even in portrait.
-const sizes = "max(100vw, 178svh)";
+const sizes = "max(100vw, 640px)";
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <EstateJourney />
       <Selected />
+      <Hero />
       <Team />
       <Stories />
       <Invitation />
@@ -32,6 +33,7 @@ function Hero() {
   const home = homes[index];
   const reduced = useReducedMotion();
   useEffect(() => {
+    if (!playing) return;
     const next = new window.Image();
     const { props } = getImageProps({
       src: photo(homes[(index + 1) % homes.length]),
@@ -43,35 +45,12 @@ function Hero() {
     next.srcset = props.srcSet ?? "";
     next.src = props.src;
     void next.decode().catch(() => {});
-  }, [index]);
+  }, [index, playing]);
   useEffect(() => {
     if (!playing) return;
     const timer = setTimeout(() => select((index + 1) % homes.length), 8500);
     return () => clearTimeout(timer);
   }, [index, playing, select]);
-  useEffect(() => {
-    function arrow(e: KeyboardEvent) {
-      if (
-        e.defaultPrevented ||
-        e.altKey ||
-        e.metaKey ||
-        e.target !== document.body ||
-        window.scrollY >= window.innerHeight ||
-        document.querySelector(".expanded,dialog[open]")
-      )
-        return;
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        setPlaying(false);
-        select(
-          (i) =>
-            (i + (e.key === "ArrowRight" ? 1 : -1) + homes.length) %
-            homes.length,
-        );
-      }
-    }
-    window.addEventListener("keydown", arrow);
-    return () => window.removeEventListener("keydown", arrow);
-  }, [select]);
   return (
     <section
       className="hero"
@@ -105,8 +84,7 @@ function Hero() {
             src={photo(home)}
             fill
             sizes={sizes}
-            loading="eager"
-            fetchPriority={index === 0 ? "high" : "auto"}
+            loading="lazy"
           />
         </motion.div>
       </AnimatePresence>
@@ -130,7 +108,7 @@ function Hero() {
             }}
           >
             <p className="label">{locationLabel(home)}</p>
-            <h1>{home.name}</h1>
+            <h2>{home.name}</h2>
             <span className="sr-only">
               {index + 1} of {homes.length}
             </span>
@@ -144,18 +122,6 @@ function Hero() {
           >
             Explore residence
           </Link>
-          <div className="flex items-center gap-3">
-            <a className="under" href="#properties">
-              Explore collection
-            </a>
-            <a
-              className="icon"
-              href="#properties"
-              aria-label="Scroll to selected homes"
-            >
-              <MoveDown />
-            </a>
-          </div>
         </div>
       </div>
       <div className="controls relative flex items-center">
